@@ -1,0 +1,25 @@
+import Juggler.Descent
+
+namespace Juggler.Block061
+
+private theorem checked1 : oddBlock 11 499713 = true := by decide +kernel
+private theorem checked2 : oddBlock 11 501761 = true := by decide +kernel
+private theorem checked3 : oddBlock 11 503809 = true := by decide +kernel
+private theorem checked4 : oddBlock 11 505857 = true := by decide +kernel
+
+theorem covered (i : Nat) (lo : 499713 ≤ i) (hi : i < 507905) : Drops (2*i+1) (2*i+1) := by
+  by_cases cut1_4 : i < 503809
+  ·
+    by_cases cut1_2 : i < 501761
+    ·
+      exact oddBlockSound 11 499713 checked1 i (by omega) (by omega)
+    ·
+      exact oddBlockSound 11 501761 checked2 i (by omega) (by omega)
+  ·
+    by_cases cut3_4 : i < 505857
+    ·
+      exact oddBlockSound 11 503809 checked3 i (by omega) (by omega)
+    ·
+      exact oddBlockSound 11 505857 checked4 i (by omega) (by omega)
+
+end Juggler.Block061
